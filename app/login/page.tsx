@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { redirect } from "next/navigation";
 import { getViewer } from "@/lib/auth";
 import { signInWithGoogle } from "@/app/auth/actions";
@@ -19,9 +20,14 @@ export default async function LoginPage({
   return (
     <main className="flex min-h-screen items-center justify-center px-4">
       <div className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-600 text-lg font-bold text-white">
-          BEM
-        </div>
+        <Image
+          src="/logo-bem.png"
+          alt="Logo BEM Politeknik Astra"
+          width={759}
+          height={784}
+          className="mx-auto mb-4 h-40 w-auto"
+          priority
+        />
         <h1 className="text-xl font-semibold text-slate-900">Keuangan BEM</h1>
         <p className="mt-1 text-sm text-slate-500">Masuk dengan akun Google Anda.</p>
 

@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getViewer } from "@/lib/auth";
@@ -57,9 +58,7 @@ async function AppFrame({ children }: { children: React.ReactNode }) {
       <aside className="border-b border-slate-200 bg-white md:fixed md:inset-y-0 md:w-60 md:border-b-0 md:border-r">
         <div className="flex items-center justify-between px-5 py-4 md:block md:py-6">
           <Link href="/" className="flex items-center gap-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-xs font-bold text-white">
-              BEM
-            </span>
+            <Image src="/logo-bem.png" alt="Logo BEM Politeknik Astra" width={759} height={784} className="h-10 w-auto" priority />
             <span className="font-semibold text-slate-900">Keuangan BEM</span>
           </Link>
         </div>
