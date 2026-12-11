@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getViewer } from "@/lib/auth";
@@ -5,10 +6,30 @@ import { signOut } from "@/app/auth/actions";
 import { secondaryButtonClass } from "@/components/ui";
 import { NavLinks } from "@/components/nav-links";
 
-// Seluruh area ini bergantung pada sesi pengguna (per-request), jadi navigasi boleh menunggu data.
-export const instant = false;
+// Layout dibungkus Suspense agar pembacaan sesi (cookies) tidak memblokir render awal.
+// Kerangka kosong tampil dulu, lalu sidebar dan konten diisi setelah profil dimuat.
+export default function AppLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <Suspense fallback={<AppSkeleton />}>
+      <AppFrame>{children}</AppFrame>
+    </Suspense>
+  );
+}
 
-export default async function AppLayout({ children }: { children: React.ReactNode }) {
+function AppSkeleton() {
+  return (
+    <div className="min-h-screen md:flex" aria-busy="true">
+      <aside className="border-b border-slate-200 bg-white md:fixed md:inset-y-0 md:w-60 md:border-b-0 md:border-r" />
+      <div className="flex-1 md:ml-60">
+        <main className="mx-auto max-w-6xl px-4 py-6 md:px-8 md:py-8">
+          <div className="h-7 w-48 animate-pulse rounded bg-slate-200" />
+        </main>
+      </div>
+    </div>
+  );
+}
+
+async function AppFrame({ children }: { children: React.ReactNode }) {
   const viewer = await getViewer();
   if (!viewer) redirect("/login");
 
