@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getAcara, getAnggaran, getTransaksi } from "@/lib/data";
 import { buildSummary } from "@/lib/summary";
-import { Card, EmptyState, secondaryButtonClass } from "@/components/ui";
+import { Card, EmptyState, PageHeader, secondaryButtonClass } from "@/components/ui";
 import { formatRupiah, formatTanggal } from "@/lib/form";
 
 export const metadata = { title: "Dashboard · Keuangan BEM" };
@@ -10,22 +10,52 @@ export default async function DashboardPage() {
   const [acara, anggaran, transaksi] = await Promise.all([getAcara(), getAnggaran(), getTransaksi()]);
   const summary = buildSummary(acara, anggaran, transaksi);
   const terbaru = transaksi.slice(0, 5);
+  const minus = summary.sisaKas < 0;
 
   return (
     <div className="space-y-6">
-      <header>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Dashboard keuangan</h1>
-        <p className="mt-1 text-sm text-slate-500">Ringkasan kas BEM dan pemakaian anggaran per acara.</p>
-      </header>
+      <PageHeader
+        eyebrow="Ringkasan"
+        title="Dashboard keuangan"
+        description="Ringkasan kas BEM dan pemakaian anggaran per acara."
+      />
 
-      <div className="grid gap-4 sm:grid-cols-3">
-        <StatCard label="Total anggaran" value={formatRupiah(summary.totalAnggaran)} tone="indigo" hint="Seluruh dana masuk" />
-        <StatCard label="Total pengeluaran" value={formatRupiah(summary.totalPengeluaran)} tone="rose" hint="Seluruh uang keluar" />
+      <div className="grid gap-4 lg:grid-cols-3">
+        <div
+          className={`relative overflow-hidden rounded-2xl p-6 text-white shadow-lg lg:col-span-1 ${
+            minus
+              ? "bg-gradient-to-br from-rose-500 to-rose-700 shadow-rose-900/20"
+              : "bg-gradient-to-br from-brand-500 via-brand-600 to-brand-800 shadow-brand-900/25"
+          }`}
+        >
+          <svg
+            viewBox="0 0 200 200"
+            className="pointer-events-none absolute -right-10 -top-10 h-56 w-56 opacity-15"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={14}
+            aria-hidden="true"
+          >
+            <circle cx="100" cy="100" r="80" />
+          </svg>
+          <p className="text-sm font-medium text-white/80">Sisa kas</p>
+          <p className="mt-3 text-3xl font-bold tracking-tight md:text-4xl">{formatRupiah(summary.sisaKas)}</p>
+          <p className="mt-2 text-sm text-white/75">
+            {minus ? "Pengeluaran melebihi anggaran" : "Saldo tersedia saat ini"}
+          </p>
+        </div>
+
         <StatCard
-          label="Sisa kas"
-          value={formatRupiah(summary.sisaKas)}
-          tone={summary.sisaKas < 0 ? "rose" : "emerald"}
-          hint={summary.sisaKas < 0 ? "Pengeluaran melebihi anggaran" : "Saldo tersedia saat ini"}
+          label="Total anggaran"
+          value={formatRupiah(summary.totalAnggaran)}
+          hint="Seluruh dana masuk"
+          tone="brand"
+        />
+        <StatCard
+          label="Total pengeluaran"
+          value={formatRupiah(summary.totalPengeluaran)}
+          hint="Seluruh uang keluar"
+          tone="rose"
         />
       </div>
 
@@ -64,7 +94,7 @@ export default async function DashboardPage() {
                     aria-valuemax={100}
                   >
                     <div
-                      className={`h-full rounded-full ${over || s.persenTerpakai >= 90 ? "bg-rose-500" : "bg-indigo-500"}`}
+                      className={`h-full rounded-full ${over || s.persenTerpakai >= 90 ? "bg-rose-500" : "bg-brand-500"}`}
                       style={{ width: `${s.persenTerpakai}%` }}
                     />
                   </div>
@@ -81,7 +111,7 @@ export default async function DashboardPage() {
       <Card
         title="Transaksi terbaru"
         action={
-          <Link href="/transaksi" className="text-sm font-medium text-indigo-600 hover:text-indigo-500">
+          <Link href="/transaksi" className="text-sm font-medium text-brand-600 hover:text-brand-500">
             Lihat semua →
           </Link>
         }
@@ -117,19 +147,19 @@ function StatCard({
   label: string;
   value: string;
   hint: string;
-  tone: "indigo" | "rose" | "emerald";
+  tone: "brand" | "rose";
 }) {
-  const accent = {
-    indigo: "bg-indigo-500",
-    rose: "bg-rose-500",
-    emerald: "bg-emerald-500",
-  }[tone];
+  const dot = tone === "brand" ? "bg-brand-500" : "bg-rose-500";
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <span className={`absolute inset-y-0 left-0 w-1 ${accent}`} aria-hidden="true" />
-      <p className="text-sm font-medium text-slate-500">{label}</p>
-      <p className="mt-2 text-2xl font-bold tracking-tight text-slate-900">{value}</p>
-      <p className="mt-1 text-xs text-slate-400">{hint}</p>
+    <div className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+      <div className="flex items-center gap-2">
+        <span className={`h-2 w-2 rounded-full ${dot}`} aria-hidden="true" />
+        <p className="text-sm font-medium text-slate-500">{label}</p>
+      </div>
+      <div>
+        <p className="mt-4 text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">{value}</p>
+        <p className="mt-1.5 text-xs text-slate-400">{hint}</p>
+      </div>
     </div>
   );
 }

@@ -1,7 +1,30 @@
 @import "tailwindcss";
 
+/* Warna merek diambil dari logo BEM Politeknik Astra (hijau #498F6F). */
+@theme {
+  --color-brand-50: #f0f8f4;
+  --color-brand-100: #dcf0e6;
+  --color-brand-200: #b9e1cd;
+  --color-brand-300: #8ecdae;
+  --color-brand-400: #5fb090;
+  --color-brand-500: #47946f;
+  --color-brand-600: #37785b;
+  --color-brand-700: #2d6249;
+  --color-brand-800: #264f3d;
+  --color-brand-900: #21422f;
+}
+
 /* Gaya dasar form agar konsisten di seluruh halaman. */
 @layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-brand-100);
+    color: var(--color-brand-900);
+  }
+
   input[type="number"]::-webkit-outer-spin-button,
   input[type="number"]::-webkit-inner-spin-button {
     -webkit-appearance: none;

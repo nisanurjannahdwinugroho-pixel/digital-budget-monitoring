@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getAcara, getTransaksi } from "@/lib/data";
 import { getViewer } from "@/lib/auth";
-import { Card, EmptyState, secondaryButtonClass } from "@/components/ui";
+import { Card, EmptyState, PageHeader, secondaryButtonClass } from "@/components/ui";
 import { DeleteButton } from "@/components/delete-button";
 import { formatRupiah, formatTanggal, todayIso } from "@/lib/form";
 import { createTransaksi, deleteTransaksi } from "./actions";
@@ -25,10 +25,11 @@ export default async function TransaksiPage({
 
   return (
     <div className="space-y-6">
-      <header>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Transaksi</h1>
-        <p className="mt-1 text-sm text-slate-500">Catat dan pantau uang keluar untuk kebutuhan acara.</p>
-      </header>
+      <PageHeader
+        eyebrow="Uang keluar"
+        title="Transaksi"
+        description="Catat dan pantau uang keluar untuk kebutuhan acara."
+      />
 
       {canEdit && (
         <Card title="Tambah transaksi" description="Pengeluaran baru dari kas.">
@@ -55,7 +56,7 @@ export default async function TransaksiPage({
                 id="filter-acara"
                 name="acara"
                 defaultValue={acaraFilter ?? ""}
-                className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
               >
                 <option value="">Semua acara</option>
                 <option value="umum">Kas umum</option>
@@ -104,7 +105,7 @@ export default async function TransaksiPage({
                     {canEdit && (
                       <td className="whitespace-nowrap px-5 py-3 text-right">
                         <div className="flex items-center justify-end gap-4">
-                          <Link href={`/transaksi/${t.id}/edit`} className="text-sm font-medium text-indigo-600 hover:text-indigo-500">
+                          <Link href={`/transaksi/${t.id}/edit`} className="text-sm font-medium text-brand-600 hover:text-brand-500">
                             Ubah
                           </Link>
                           <form action={deleteTransaksi.bind(null, t.id)}>

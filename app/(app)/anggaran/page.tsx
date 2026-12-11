@@ -1,6 +1,6 @@
 import { getAcara, getAnggaran } from "@/lib/data";
 import { getViewer } from "@/lib/auth";
-import { Card, EmptyState } from "@/components/ui";
+import { Card, EmptyState, PageHeader } from "@/components/ui";
 import { DeleteButton } from "@/components/delete-button";
 import { formatRupiah, formatTanggal, todayIso } from "@/lib/form";
 import { deleteAnggaran } from "./actions";
@@ -15,10 +15,7 @@ export default async function AnggaranPage() {
 
   return (
     <div className="space-y-6">
-      <header>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Anggaran</h1>
-        <p className="mt-1 text-sm text-slate-500">Riwayat dana yang masuk ke kas BEM.</p>
-      </header>
+      <PageHeader eyebrow="Dana masuk" title="Anggaran" description="Riwayat dana yang masuk ke kas BEM." />
 
       {canEdit && (
         <Card title="Tambah anggaran" description="Catat dana baru yang masuk ke kas.">

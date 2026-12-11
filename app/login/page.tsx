@@ -18,36 +18,46 @@ export default async function LoginPage({
   const { error } = await searchParams;
 
   return (
-    <main className="flex min-h-screen items-center justify-center px-4">
-      <div className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-b from-brand-50 via-slate-50 to-slate-50 px-4 py-12">
+      <div
+        className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-brand-200/40 blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -bottom-40 -right-24 h-96 w-96 rounded-full bg-brand-100/60 blur-3xl"
+        aria-hidden="true"
+      />
+
+      <div className="relative w-full max-w-md rounded-3xl border border-white/80 bg-white/90 p-8 text-center shadow-xl shadow-brand-900/5 backdrop-blur md:p-10">
         <Image
           src="/logo-bem.png"
           alt="Logo BEM Politeknik Astra"
-          width={759}
-          height={784}
-          className="mx-auto mb-4 h-40 w-auto"
+          width={589}
+          height={384}
+          className="mx-auto mb-6 h-36 w-auto mix-blend-multiply"
           priority
         />
-        <h1 className="text-xl font-semibold text-slate-900">Keuangan BEM</h1>
-        <p className="mt-1 text-sm text-slate-500">Masuk dengan akun Google Anda.</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-600">Sistem keuangan</p>
+        <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">Keuangan BEM</h1>
+        <p className="mt-2 text-sm text-slate-500">Masuk dengan akun Google untuk melihat kas BEM.</p>
 
         {error && (
-          <div className="mt-4 text-left">
+          <div className="mt-6 text-left">
             <Notice kind="error">{error}</Notice>
           </div>
         )}
 
-        <form action={signInWithGoogle} className="mt-6">
+        <form action={signInWithGoogle} className="mt-8">
           <button
             type="submit"
-            className="flex w-full items-center justify-center gap-3 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50"
+            className="flex w-full items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 hover:shadow active:scale-[0.99]"
           >
             <GoogleIcon />
             Lanjutkan dengan Google
           </button>
         </form>
 
-        <p className="mt-6 text-xs text-slate-400">
+        <p className="mt-6 text-xs leading-relaxed text-slate-400">
           Akun baru perlu disetujui bendahara sebelum dapat melihat data keuangan.
         </p>
       </div>

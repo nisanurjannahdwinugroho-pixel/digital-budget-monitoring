@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getViewer } from "@/lib/auth";
 import { getAcara, getAnggaran, getTransaksi } from "@/lib/data";
 import { buildSummary } from "@/lib/summary";
-import { Card, EmptyState, secondaryButtonClass } from "@/components/ui";
+import { Card, EmptyState, PageHeader, secondaryButtonClass } from "@/components/ui";
 import { formatRupiah, formatTanggal } from "@/lib/form";
 import { AcaraDelete, AcaraForm } from "./acara-form";
 
@@ -21,12 +21,11 @@ export default async function AcaraPage() {
 
   return (
     <div className="space-y-6">
-      <header>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Acara</h1>
-        <p className="mt-1 text-sm text-slate-500">
-          Setiap acara punya anggaran dan pengeluaran sendiri. Pilih acara saat menambah anggaran atau transaksi.
-        </p>
-      </header>
+      <PageHeader
+        eyebrow="Kegiatan"
+        title="Acara"
+        description="Setiap acara punya anggaran dan pengeluaran sendiri. Pilih acara saat menambah anggaran atau transaksi."
+      />
 
       {canEdit && (
         <Card title="Tambah acara" description="Buat kegiatan BEM baru untuk dipantau.">
