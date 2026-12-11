@@ -32,3 +32,14 @@ export async function createAnggaran(_prev: ActionState, formData: FormData): Pr
   revalidatePath("/", "layout");
   return { success: "Dana berhasil ditambahkan ke kas." };
 }
+
+export async function deleteAnggaran(id: string) {
+  const auth = await requireBendahara();
+  if (!auth.ok) throw new Error(auth.error);
+
+  const supabase = await createClient();
+  const { error } = await supabase.from("anggaran").delete().eq("id", id);
+  if (error) throw new Error(`Gagal menghapus: ${error.message}`);
+
+  revalidatePath("/", "layout");
+}

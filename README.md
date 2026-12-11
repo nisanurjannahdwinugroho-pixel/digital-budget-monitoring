@@ -102,4 +102,4 @@ update public.profiles set status = 'aktif' where email = 'anggota@contoh.ac.id'
 
 - Data nominal disimpan sebagai bilangan bulat rupiah (`bigint`), tanpa desimal.
 - Hapus acara hanya bisa dilakukan jika acara itu belum punya anggaran atau transaksi (`on delete restrict`), agar catatan keuangan tidak hilang diam-diam.
-- Anggaran (dana masuk) belum bisa diubah atau dihapus dari website. Perbaikan dilakukan lewat Table Editor Supabase.
+- Anggaran (dana masuk) bisa dihapus oleh bendahara dari halaman Anggaran. Mengubah anggaran masih dilakukan lewat Table Editor Supabase.

@@ -1,7 +1,9 @@
 import { getAcara, getAnggaran } from "@/lib/data";
 import { getViewer } from "@/lib/auth";
 import { Card, EmptyState } from "@/components/ui";
+import { DeleteButton } from "@/components/delete-button";
 import { formatRupiah, formatTanggal, todayIso } from "@/lib/form";
+import { deleteAnggaran } from "./actions";
 import { AnggaranForm } from "./anggaran-form";
 
 export const metadata = { title: "Anggaran · Keuangan BEM" };
@@ -39,6 +41,7 @@ export default async function AnggaranPage() {
                   <th className="px-5 py-2 font-medium">Keterangan</th>
                   <th className="px-5 py-2 font-medium">Acara</th>
                   <th className="px-5 py-2 text-right font-medium">Jumlah</th>
+                  {canEdit && <th className="px-5 py-2 text-right font-medium">Aksi</th>}
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -50,6 +53,13 @@ export default async function AnggaranPage() {
                     <td className="whitespace-nowrap px-5 py-3 text-right font-medium text-emerald-700">
                       +{formatRupiah(a.jumlah)}
                     </td>
+                    {canEdit && (
+                      <td className="whitespace-nowrap px-5 py-3 text-right">
+                        <form action={deleteAnggaran.bind(null, a.id)}>
+                          <DeleteButton message={`Hapus anggaran "${a.keterangan}"? Saldo kas akan ikut berkurang.`} />
+                        </form>
+                      </td>
+                    )}
                   </tr>
                 ))}
               </tbody>
