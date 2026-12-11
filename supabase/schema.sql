@@ -131,6 +131,16 @@ create trigger transaksi_set_updated_at
   before update on public.transaksi
   for each row execute function public.set_updated_at();
 
+-- ---------- Hak akses tabel (GRANT) ----------
+-- Supabase tidak selalu memberi privilege tabel otomatis. Tanpa GRANT ini, user
+-- yang sudah login mendapat "permission denied". RLS di bawah tetap yang membatasi baris.
+-- anon sengaja tidak diberi akses apa pun.
+
+grant usage on schema public to authenticated;
+grant select on public.profiles to authenticated;
+grant select, insert, update, delete on public.events, public.anggaran, public.transaksi to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+
 -- ---------- Row Level Security ----------
 
 alter table public.profiles  enable row level security;
